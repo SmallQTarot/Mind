@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你的復原指數 - 子鳴心理占卜</title>
+    <style>
+        :root {
+            --primary-bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --accent-color: #5d7a7c;
+            --text-color: #333333;
+            --header-color: #2c3e50;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--header-color);
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .tarot-card {
+            aspect-ratio: 2/3.5;
+            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #d4af37;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 3px solid #d4af37;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .tarot-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .tarot-card span {
+            font-weight: bold;
+        }
+
+        .result-section {
+            display: none;
+            line-height: 1.8;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .result-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            padding: 10px;
+            border-left: 5px solid var(--accent-color);
+            background: #f9fdfd;
+        }
+
+        .result-content {
+            font-size: 1.05rem;
+            text-align: justify;
+            color: #444;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 10px 25px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #4a6365;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.5rem; }
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header id="main-header">
+        <h1>你的復原指數</h1>
+        <p class="subtitle">子鳴占卜：在廢墟中重新站起的韌性審計</p>
+    </header>
+
+    <div class="card-grid" id="card-grid">
+        <div class="tarot-card" onclick="reveal(1)"><span>1</span></div>
+        <div class="tarot-card" onclick="reveal(2)"><span>2</span></div>
+        <div class="tarot-card" onclick="reveal(3)"><span>3</span></div>
+        <div class="tarot-card" onclick="reveal(4)"><span>4</span></div>
+        <div class="tarot-card" onclick="reveal(5)"><span>5</span></div>
+    </div>
+
+    <div id="result-area" class="result-section">
+        <div class="result-title" id="res-title"></div>
+        <div class="result-content" id="res-content"></div>
+        <button class="back-btn" onclick="reset()">重新選擇</button>
+    </div>
+</div>
+
+<script>
+    const data = {
+        1: {
+            title: "如果你選擇的是1號：你的復原指數是100%",
+            content: "力量正位象徵內在的剛毅與慈悲。這代表你的復原指數已臻化境，因為你懂得馴服內心的恐懼與痛苦，而非一味壓抑。說起來，你像是一位優雅的馴獸師，面對狂暴的挫折，你不是拿鞭子抽打自己，而是用溫柔的手撫平焦慮。核算起來，這種高韌性的機會在於你能從廢墟中提煉智慧，將疤痕化為勳章，轉化為守護他人的力量。風險則是偶爾過度承擔，好比為了體面而獨自吞下所有苦水，忘了脆弱也是一種權利。具體建議是，維持這種自律與自省，但別忘了在堅強的外殼下留一點縫隙給他人的慰藉。當你學會與脆弱共處，那才是真正的無敵，否則，過度的剛強有時也會成為一種隱形的束縛。🦁"
+        },
+        2: {
+            title: "如果你選擇的是2號：你的復原指數是10%",
+            content: "寶劍十正位顯示了一種「退無可退」的決絕。你的復原指數目前處於谷底，因為你習慣在受傷後徹底棄守，讓負面情緒如箭矢般刺穿生活的每個角落。說得直白點，你像是一座崩塌的城池，面對變故時第一反應是癱瘓而非修復。好比花瓶碎了一地，你只顧著看碎片割手，卻忘了清理現場重新出發。核算起來，這種狀態的風險是陷入「習得性無助」的泥淖，甚至產生自毀傾向；機會則是真正的徹底歸零，讓你不再有任何包袱。具體建議是，接受目前的「徹底壞掉」，從最簡單的作息重整開始。別急著好起來，先學會規律呼吸。找個能接納你崩潰的空間，一點一滴撿回主權。唯有認清谷底的深度，你才能量出向上爬的力度。🗡️"
+        },
+        3: {
+            title: "如果你選擇的是3號：你的復原指數是35%",
+            content: "聖杯四正位代表一種情感的停滯與意興闌珊。你的復原指數偏低，主要源於你對現狀的消極抵制。當挫折來襲，你傾向於縮進自我的殼裡，對外來的援手視而不見。說起來，你像是在悶熱午後打盹的人，明知機會就在敲門，卻提不起勁去應對。這種狀態的風險是錯失復原的最佳窗口，好比傷口已經發炎，你卻還在糾結當初為什麼會受傷。核算起來，機會在於內省的深度，你能看清那些不適合你的情感模式。具體建議是，強迫自己參與一件與傷痛無關的新鮮事，打破思緒的死水。別再盯著那三個倒掉的杯子看，抬頭看看那隻伸向你的手。唯有打破情緒的慣性，你才能看見轉機。🍷"
+        },
+        4: {
+            title: "如果你選擇的是4號：你的復原指數是65%",
+            content: "寶劍六正位象徵著一段「渡河」的過程，這顯示你的復原指數中等偏上。你明白傷痛不會立即消失，但你具備帶著傷痕移動的能力。說實話，這像是在迷霧中行船，雖然看不清彼岸，但槳始終在動。你不會沈溺在受難者的角色裡，而是務實地尋找下一個落腳點。核算起來，風險是情緒的「延時爆發」，好比傷口沒清創就包紮，隱隱作痛卻不致命。機會則是穩定的心理位移。具體行動建議是，給自己定一個「移動期限」，主動更換物理環境或社交圈。尋求理性朋友的分析，協助你清點情緒行李。維持這種前進的姿態，你的復原之路會越走越寬。🛶"
+        },
+        5: {
+            title: "如果你選擇的是5號：你的復原指數是90%",
+            content: "星星正位代表希望的引領與心靈的淨化。這意味著你的復原能力極強，因為你擁有一種天生的「自癒頻率」。當打擊降臨，你懂得從更宏大的視角看待苦難，將其視為一場靈魂的洗禮。說起來，你像是在夜色中仰望星空的人，深知黑暗只是暫時，光芒終會回歸。這種高指數的機會在於你能感染周圍的人一同振作，成為團體中的燈塔。隱憂則是偶爾流於過度樂觀的幻想，忽略了現實的止損。具體建議是，在保持信念的同時，列出實際的復原清單。將靈感轉化為具體的修復行動。只要保持內心的清澈與平靜，任何挫折都只是讓你更閃耀的磨刀石，讓你更接近真實的自我。✨"
+        }
+    };
+
+    function reveal(id) {
+        document.getElementById('card-grid').style.display = 'none';
+        document.getElementById('main-header').style.display = 'none';
+        
+        const resultArea = document.getElementById('result-area');
+        document.getElementById('res-title').innerText = data[id].title;
+        document.getElementById('res-content').innerText = data[id].content;
+        
+        resultArea.style.display = 'block';
+    }
+
+    function reset() {
+        document.getElementById('card-grid').style.display = 'grid';
+        document.getElementById('main-header').style.display = 'block';
+        document.getElementById('result-area').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
